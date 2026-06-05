@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# 训练产物
+outputs/
+*.pt
+*.onnx
+runs/
+
+# 快照数据(快照目录结构保留，内容不入git)
+snapshots/*/
+!snapshots/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# DVC
+.dvc/cache
+.dvc/tmp
+*.dvc
+!data/datasets/.gitkeep
+
+# 环境
+.env
+*.env.local

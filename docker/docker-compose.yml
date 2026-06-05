@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  detect-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../outputs:/app/outputs
+      - ../snapshots:/app/snapshots
+      - ../data:/app/data
+    environment:
+      - CUDA_VISIBLE_DEVICES=
+    restart: unless-stopped

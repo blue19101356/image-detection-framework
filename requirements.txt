@@ -1,0 +1,24 @@
+# Core
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+
+# Data & Image
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+PyYAML>=6.0
+
+# Web API
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+
+# Data Version Control (快照可选)
+dvc>=3.0.0
+dvc-gs>=3.0.0  # Google Cloud Storage, 可选
+dvc-s3>=3.0.0  # AWS S3, 可选
+
+# Testing
+pytest>=7.4.0
+httpx>=0.24.0  # FastAPI 测试客户端

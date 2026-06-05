@@ -1,0 +1,48 @@
+# YOLOv8 Training Configuration
+# All parameters centralized; override via CLI: python scripts/train.py --epochs 200
+
+model:
+  name: yolov8n.pt              # Pretrained weights: yolov8n/s/m/l/x
+  mode: train                   # train | val | predict
+
+data:
+  path: data/datasets/custom/dataset.yaml
+  classes: []                   # Class list, e.g. [car, person, dog]
+  train_split: 0.8              # Train/val split ratio (ignored if manually split)
+
+training:
+  epochs: 100                   # Number of training epochs
+  batch: 16                     # Batch size (8GB VRAM: 8-16 recommended)
+  imgsz: 640                    # Input image size
+  lr0: 0.001                    # Initial learning rate
+  lrf: 0.01                     # Final LR factor (lr0 * lrf = final LR)
+  momentum: 0.937               # SGD momentum
+  weight_decay: 0.0005          # Weight decay
+  warmup_epochs: 3              # Warmup epochs
+  warmup_momentum: 0.8          # Warmup initial momentum
+  patience: 50                  # Early stopping patience
+  workers: 4                    # DataLoader workers
+  device: 0                     # 0 = GPU, cpu = CPU
+  seed: 42                      # Random seed
+
+augmentation:
+  hsv_h: 0.015                  # HSV hue augmentation
+  hsv_s: 0.7                    # HSV saturation augmentation
+  hsv_v: 0.4                    # HSV value augmentation
+  degrees: 0.0                  # Rotation degrees
+  translate: 0.1                # Translation
+  scale: 0.5                    # Scaling
+  shear: 0.0                    # Shear
+  perspective: 0.0              # Perspective
+  flipud: 0.0                   # Vertical flip probability
+  fliplr: 0.5                   # Horizontal flip probability
+  mosaic: 1.0                   # Mosaic augmentation probability
+  mixup: 0.0                    # Mixup augmentation probability
+
+checkpoint:
+  save_period: 10               # Save every N epochs
+  save_best: true               # Save best model
+  output_dir: outputs/runs       # Ultralytics default output
+
+snapshot:
+  auto_save: true               # Auto-create snapshot after training
