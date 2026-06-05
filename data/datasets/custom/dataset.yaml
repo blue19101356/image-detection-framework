@@ -1,16 +1,6 @@
-# Dataset configuration file
-# Fill in your class names before training
-#
-# Directory structure:
-#   custom/
-#     images/train/   <- training images (jpg/png)
-#     images/val/     <- validation images
-#     labels/train/   <- label .txt files (YOLO format)
-#     labels/val/     <- label .txt files
-
-path: .
+path: data/datasets/custom
 train: images/train
 val: images/val
 
-nc: 0  # Number of classes (e.g. 2)
-names: []  # Class names (e.g. [cat, dog])
+nc: 0
+names: []
