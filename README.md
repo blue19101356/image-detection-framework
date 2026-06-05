@@ -39,9 +39,9 @@ cd image-detection-framework
 
 # 3. 准备数据集（收集图片 + 标注）
 
-# 4. 修改 configs/default.yaml 中的类别列表
+# 4. 双击 auto_convert.bat（自动转格式+配类别）
 
-# 5. 开始训练
+# 5. 开始训练（类别已自动配置）
 .venv\Scripts\python.exe scripts/train.py
 
 # 6. 启动 API 服务（训练完成后）
@@ -118,7 +118,14 @@ pip install -r requirements.txt
 .venv\Scripts\python.exe -m labelImg
 ```
 
-**LabelImg 操作步骤：**
+**标注工具**：推荐使用 **labelme**（已内置在 `requirements.txt` 中，运行 `setup.bat` 自动安装）。
+
+启动：
+```powershell
+.venv\Scripts\python.exe -m labelme
+```
+
+**labelme 操作步骤：**
 
 1. 点击左侧 `Open Dir` → 选择 `data/datasets/custom/images/train/`
 2. 点击左侧 `Change Save Dir` → 选择 `data/datasets/custom/labels/train/`
@@ -143,7 +150,18 @@ pip install -r requirements.txt
 | Roboflow | 在线平台，有数据增强、版本管理，免费额度够用 | https://roboflow.com |
 | CVAT | 适合大量数据、团队协作 | https://cvat.ai |
 
-### 第三步：放入框架
+### 自动转换（替代手动第三步）
+
+标注完成后，**双击 `auto_convert.bat`** 即可自动完成：
+- JSON → YOLO `.txt` 格式
+- 按 8:2 拆分训练集/验证集
+- 移动图片到对应目录
+- 自动更新 `dataset.yaml` 和 `configs/default.yaml` 中的类别配置
+
+无需手动编辑任何配置文件。
+
+### 第三步：放入框架（已由 auto_convert.bat 自动完成）
+
 
 标注完成后，确保目录结构如下：
 
